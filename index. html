@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAGAR NUSA | Seni Bela Diri & Tradisi</title>
+
+<style>
+:root {
+  --bg:#07140e;
+  --panel:#10251a;
+  --text:#f5f5e9;
+  --muted:#b3c0b5;
+  --gold:#d6b45c;
+  --green:#1c7045;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(7,20,14,.96);
+  border-bottom:1px solid #b99b4933;
+  padding:18px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  color:var(--gold);
+  font-weight:900;
+  font-size:23px;
+  letter-spacing:2px;
+}
+
+nav {
+  display:flex;
+  gap:24px;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+}
+
+nav a:hover {
+  color:var(--gold);
+}
+
+.hero {
+  min-height:570px;
+  display:flex;
+  align-items:center;
+  padding:90px 9%;
+  background:
+    linear-gradient(90deg,#07140e 10%,#07140edb 60%,#07140e66),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600')
+    center/cover;
+}
+
+.hero-content {
+  max-width:720px;
+}
+
+.label {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+
+h1 {
+  font-size:clamp(45px,8vw,85px);
+  margin:25px 0;
+  line-height:1.05;
+}
+
+.gold {
+  color:var(--gold);
+}
+
+.hero p {
+  color:#d0d8ce;
+  line-height:1.9;
+  max-width:570px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#102014;
+  padding:14px 23px;
+  margin-top:28px;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:5px;
+  transition:.3s;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  background:#f1d68b;
+}
+
+section {
+  padding:85px 9%;
+}
+
+.heading {
+  font-size:35px;
+  margin:15px 0;
+}
+
+.description {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:750px;
+}
+
+.about {
+  background:var(--panel);
+}
+
+.history {
+  margin-top:35px;
+  padding:25px;
+  border-left:3px solid var(--gold);
+  background:#ffffff08;
+  border-radius:0 12px 12px 0;
+}
+
+.history h3 {
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.history p {
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:35px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid #d6b45c25;
+  padding:28px;
+  border-radius:12px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-7px);
+  border-color:var(--gold);
+}
+
+.icon {
+  font-size:35px;
+}
+
+.card h3 {
+  color:var(--gold);
+  margin:20px 0 12px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.quote {
+  background:
+    linear-gradient(#07140eeb,#07140ef2),
+    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400')
+    center/cover;
+  padding:100px 8%;
+  text-align:center;
+}
+
+.quote-box {
+  max-width:850px;
+  margin:auto;
+  border:1px solid var(--gold);
+  padding:55px 30px;
+  position:relative;
+  border-radius:12px;
+  box-shadow:0 0 35px #d6b45c20;
+}
+
+.quote-symbol {
+  color:var(--gold);
+  font-size:65px;
+  line-height:1;
+}
+
+.quote h2 {
+  font-size:clamp(25px,5vw,43px);
+  color:var(--gold);
+  line-height:1.5;
+  margin:20px 0;
+  font-family:Georgia,serif;
+  font-weight:normal;
+}
+
+.quote p {
+  letter-spacing:4px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.benefits {
+  background:var(--panel);
+}
+
+.benefit-list {
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.benefit {
+  padding:22px;
+  border:1px solid #ffffff18;
+  border-radius:10px;
+}
+
+.benefit h3 {
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.benefit p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.values {
+  text-align:center;
+}
+
+.values h2 {
+  color:var(--gold);
+  font-size:30px;
+  margin:20px 0;
+}
+
+.values p {
+  color:var(--muted);
+  line-height:2;
+  max-width:700px;
+  margin:auto;
+}
+
+footer {
+  text-align:center;
+  padding:35px 15px;
+  background:#040c07;
+  border-top:1px solid #d6b45c33;
+}
+
+footer h3 {
+  color:var(--gold);
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+footer p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+@media(max-width:750px) {
+  header {
+    padding:17px 5%;
+  }
+
+  .logo {
+    font-size:18px;
+  }
+
+  nav {
+    gap:12px;
+  }
+
+  nav a {
+    font-size:10px;
+  }
+
+  .hero {
+    min-height:500px;
+    padding:75px 7%;
+  }
+
+  section {
+    padding:65px 7%;
+  }
+
+  .cards {
+    grid-template-columns:1fr;
+  }
+
+  .benefit-list {
+    grid-template-columns:1fr;
+  }
+
+  .heading {
+    font-size:29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PAGAR NUSA</div>
+
+  <nav>
+    <a href="#home">Beranda</a>
+    <a href="#about">Tentang</a>
+    <a href="#ajaran">Ajaran</a>
+    <a href="#manfaat">Manfaat</a>
+  </nav>
+</header>
+
+<!-- BERANDA -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="label">PENCAK SILAT NAHDLATUL ULAMA</div>
+
+    <h1>
+      SATU HATI<br>
+      <span class="gold">SATU TRADISI.</span>
+    </h1>
+
+    <p>
+      Mengenal Pencak Silat Nahdlatul Ulama Pagar Nusa,
+      wadah pelestarian seni bela diri, budaya,
+      persaudaraan, dan pembentukan karakter.
+    </p>
+
+    <a href="#about" class="btn">JELAJAHI PAGAR NUSA ↗</a>
+  </div>
+</section>
+
+<!-- TENTANG -->
+
+<section class="about" id="about">
+  <div class="label">MENGENAL PAGAR NUSA</div>
+
+  <h2 class="heading">
+    Apa Itu <span class="gold">Pagar Nusa?</span>
+  </h2>
+
+  <p class="description">
+    Pagar Nusa merupakan organisasi pencak silat
+    di bawah naungan Nahdlatul Ulama (NU).
+    Nama resminya adalah Pencak Silat Nahdlatul Ulama
+    Pagar Nusa.
+
+    Organisasi ini menjadi wadah untuk menggali,
+    mengembangkan, dan melestarikan seni bela diri
+    pencak silat Indonesia, khususnya di lingkungan NU.
+
+    Pagar Nusa tidak hanya mengajarkan kemampuan bela diri,
+    tetapi juga menanamkan nilai keagamaan, kedisiplinan,
+    persaudaraan, dan sikap berbudi luhur.
+  </p>
+
+  <div class="history">
+    <h3>SEJARAH SINGKAT</h3>
+
+    <p>
+      Pagar Nusa didirikan pada 3 Januari 1986
+      di Pondok Pesantren Lirboyo, Kediri, Jawa Timur.
+
+      Pendirian organisasi ini dilatarbelakangi oleh
+      keinginan para ulama dan pendekar NU untuk
+      menyatukan berbagai perguruan pencak silat
+      di lingkungan Nahdlatul Ulama.
+
+      KH. Abdullah Maksum Jauhari atau Gus Maksum
+      menjadi ketua umum pertama Pagar Nusa.
+    </p>
+  </div>
+</section>
+
+<!-- AJARAN -->
+
+<section id="ajaran">
+  <div class="label">PROSES PEMBINAAN</div>
+
+  <h2 class="heading">
+    Apa Saja yang <span class="gold">Diajarkan?</span>
+  </h2>
+
+  <p class="description">
+    Latihan Pagar Nusa mencakup berbagai aspek
+    yang bertujuan membentuk pesilat yang sehat,
+    disiplin, berakhlak, dan bertanggung jawab.
+    Materi dapat berbeda sesuai tingkat dan perguruan.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🥋</div>
+      <h3>Teknik Dasar Silat</h3>
+      <p>
+        Mengenal sikap dasar, kuda-kuda,
+        pola langkah, gerakan dasar,
+        serta koordinasi tubuh.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤸</div>
+      <h3>Seni Gerak</h3>
+      <p>
+        Mempelajari keindahan gerakan,
+        ketepatan, keseimbangan,
+        keluwesan, dan rangkaian jurus
+        sesuai materi latihan.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💪</div>
+      <h3>Kebugaran Jasmani</h3>
+      <p>
+        Melatih kekuatan, kelenturan,
+        keseimbangan, koordinasi,
+        dan daya tahan tubuh.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📖</div>
+      <h3>Keagamaan</h3>
+      <p>
+        Menanamkan nilai ketakwaan,
+        akhlak yang baik, kedisiplinan
+        beribadah, dan sikap rendah hati.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Persaudaraan</h3>
+      <p>
+        Mengajarkan rasa hormat,
+        kebersamaan, saling membantu,
+        dan menghargai sesama.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>Sportivitas</h3>
+      <p>
+        Membentuk sikap jujur,
+        tanggung jawab, menghargai
+        aturan, dan menerima hasil
+        dengan lapang dada.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- KUTIPAN KHUSUS -->
+
+<section class="quote">
+  <div class="quote-box">
+
+    <div class="quote-symbol">“</div>
+
+    <h2>
+      Tiada kemenangan tanpa
+      pertolongan dari Allah
+    </h2>
+
+    <p>LA GHALIBA ILLA BILLAH</p>
+
+  </div>
+</section>
+
+<!-- MANFAAT -->
+
+<section class="benefits" id="manfaat">
+  <div class="label">MANFAAT BERLATIH</div>
+
+  <h2 class="heading">
+    Lebih dari Sekadar <span class="gold">Bela Diri.</span>
+  </h2>
+
+  <p class="description">
+    Mengikuti latihan Pagar Nusa memberikan
+    berbagai manfaat bagi perkembangan diri,
+    baik secara fisik, mental, maupun sosial.
+  </p>
+
+  <div class="benefit-list">
+
+    <div class="benefit">
+      <h3>01. Kesehatan Fisik</h3>
+      <p>
+        Membantu menjaga kebugaran tubuh,
+        meningkatkan koordinasi, dan
+        melatih keseimbangan.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <h3>02. Kedisiplinan</h3>
+      <p>
+        Membiasakan diri untuk tepat waktu,
+        menaati aturan, dan konsisten
+        dalam menjalani latihan.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <h3>03. Kepercayaan Diri</h3>
+      <p>
+        Membantu membangun keyakinan diri,
+        keberanian, dan kemampuan
+        menghadapi tantangan.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <h3>04. Pengendalian Diri</h3>
+      <p>
+        Belajar mengendalikan emosi,
+        bersikap tenang, dan tidak
+        menyalahgunakan kemampuan.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <h3>05. Persaudaraan</h3>
+      <p>
+        Memperluas pertemanan dan
+        mempererat hubungan antarsesama
+        anggota.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <h3>06. Pembentukan Akhlak</h3>
+      <p>
+        Membiasakan sikap hormat,
+        rendah hati, bertanggung jawab,
+        dan menghargai orang lain.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- NILAI ORGANISASI -->
+
+<section class="values">
+  <div class="label">NILAI PERJUANGAN</div>
+
+  <h2>Berbudi Luhur, Berjiwa Ksatria.</h2>
+
+  <p>
+    Menjadi seorang pesilat bukan berarti
+    mencari permusuhan atau merasa paling kuat.
+    Kemampuan harus disertai tanggung jawab,
+    kerendahan hati, dan sikap menghormati sesama.
+
+    Pagar Nusa mengajarkan bahwa kekuatan
+    sejati juga tercermin dari akhlak dan
+    kemampuan mengendalikan diri.
+  </p>
+</section>
+
+<footer>
+  <h3>PAGAR NUSA</h3>
+
+  <p>
+    Pencak Silat Nahdlatul Ulama<br>
+    Melestarikan Tradisi, Membentuk Generasi Berbudi Luhur.
+  </p>
+
+  <p style="margin-top:18px">
+    © 2026 Website Edukasi Pagar Nusa
+  </p>
+</footer>
+
+</body>
+</html>
